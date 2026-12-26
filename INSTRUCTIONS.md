@@ -883,3 +883,20 @@ git push -u origin main
 4. Click **Deploy Web Service**!
 
 Once deployed, open your live Render URL to use the app, or visit `<your-url>/docs` to test the API!
+
+---
+
+## Troubleshooting: Adding a New Column Later (SQLite & Neon)
+
+SQLAlchemy's `create_all()` creates **new** tables, but it does **not** add new columns to tables that already exist. If you add a column like `expires_at` to `models.py` after your database was already created, you'll see a `no such column` error.
+
+- **Locally (SQLite):** stop `uvicorn` (`Ctrl + C`), delete `shortener.db`, and start `uvicorn` again:
+  ```powershell
+  Remove-Item shortener.db -ErrorAction SilentlyContinue
+  ```
+- **On Neon (PostgreSQL):** run this in Neon's **SQL Editor** (keeps all existing users & links):
+  ```sql
+  ALTER TABLE urls ADD COLUMN IF NOT EXISTS expires_at TIMESTAMP;
+  CREATE INDEX IF NOT EXISTS ix_urls_expires_at ON urls (expires_at);
+  ```
+  Then click **Manual Deploy → Deploy latest commit** on Render.
