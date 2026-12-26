@@ -11,9 +11,23 @@ from pydantic import ValidationError
 from sqlalchemy.orm import Session
 
 from . import auth, models, schemas
-from .database import engine, get_db
+from .database import SessionLocal, engine, get_db
 
 models.Base.metadata.create_all(bind=engine)
+
+
+# Runs once when the server starts to remove expired guest links
+def cleanup_expired_urls():
+    with SessionLocal() as db:
+        now = datetime.now(timezone.utc)
+        db.query(models.URL).filter(
+            models.URL.expires_at.isnot(None),
+            models.URL.expires_at < now,
+        ).delete()
+        db.commit()
+
+
+cleanup_expired_urls()
 
 app = FastAPI(title="URL Shortener")
 

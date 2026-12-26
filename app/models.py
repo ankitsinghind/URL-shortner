@@ -41,4 +41,5 @@ class URL(Base):
     owner = relationship("User", back_populates="urls")
 
     # Guest links expire after 7 days; logged-in users' links have expires_at=None (never expire)
-    expires_at = Column(DateTime, nullable=True)
+    # index=True keeps expiry cleanup queries fast as the table grows
+    expires_at = Column(DateTime, index=True, nullable=True)
