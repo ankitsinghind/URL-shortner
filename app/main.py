@@ -1,5 +1,6 @@
 import secrets
 import string
+from datetime import datetime, timedelta, timezone
 
 from fastapi import Depends, FastAPI, Form, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse
@@ -36,6 +37,16 @@ def create_unique_code(db: Session) -> str:
     while db.query(models.URL).filter(models.URL.short_code == short_code).first():
         short_code = generate_short_code()
     return short_code
+
+
+def is_expired(db_url: models.URL) -> bool:
+    if db_url.expires_at is None:
+        return False
+    # SQLite returns naive datetimes (without tzinfo), so treat them as UTC
+    expires_at = db_url.expires_at
+    if expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
+    return datetime.now(timezone.utc) > expires_at
 
 
 def get_links_for_home(db: Session, user):
@@ -85,10 +96,13 @@ def shorten_from_form(
         )
 
     short_code = create_unique_code(db)
+    # Anonymous links expire after 7 days; logged-in users' links never expire
+    expires_at = None if user else datetime.now(timezone.utc) + timedelta(days=7)
     db_url = models.URL(
         original_url=str(validated.original_url),
         short_code=short_code,
         owner_id=user.id if user else None,
+        expires_at=expires_at,
     )
     db.add(db_url)
     db.commit()
@@ -301,6 +315,10 @@ def get_url_stats(short_code: str, db: Session = Depends(get_db)):
     db_url = db.query(models.URL).filter(models.URL.short_code == short_code).first()
     if db_url is None:
         raise HTTPException(status_code=404, detail="Short URL not found")
+    if is_expired(db_url):
+        db.delete(db_url)
+        db.commit()
+        raise HTTPException(status_code=410, detail="Short URL has expired")
     return db_url
 
 
@@ -348,6 +366,10 @@ def redirect_to_url(short_code: str, db: Session = Depends(get_db)):
     db_url = db.query(models.URL).filter(models.URL.short_code == short_code).first()
     if db_url is None:
         raise HTTPException(status_code=404, detail="Short URL not found")
+    if is_expired(db_url):
+        db.delete(db_url)
+        db.commit()
+        raise HTTPException(status_code=410, detail="Short URL has expired")
 
     db_url.clicks += 1
     db.commit()

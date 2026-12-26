@@ -559,6 +559,9 @@ class URL(Base):
     # nullable=True so anonymous visitors can still shorten links
     owner_id = Column(Integer, ForeignKey("users.id"), nullable=True)
     owner = relationship("User", back_populates="urls")
+
+    # Guest links expire after 7 days; logged-in users' links have expires_at=None (never expire)
+    expires_at = Column(DateTime, nullable=True)
 ```
 
 > **Important:** Stop the server (`Ctrl + C`) and delete the old `shortener.db` so SQLite recreates the tables with the new `owner_id` column:
@@ -817,6 +820,7 @@ Replace `app/main.py` with the complete version containing:
 - HTML pages (`/`, `/shorten`, `/register`, `/login`, `/logout`, `/update/{short_code}`, `/delete/{short_code}`)
 - REST API routes (`/api/register`, `/api/login`, `/api/shorten`, `/api/my-urls`, `/api/stats/{short_code}`, `PUT /api/urls/{short_code}`, `DELETE /api/urls/{short_code}`)
 - Ownership checks (`403 Forbidden` if another user tries to edit/delete your link)
+- **7-day auto-expiration for guest links** (`is_expired()` deletes expired anonymous links on access and returns `410 Gone`; logged-in users' links never expire)
 - Server-side Pydantic URL validation on HTML forms too
 - Redirect route `/{short_code}` at the very bottom
 

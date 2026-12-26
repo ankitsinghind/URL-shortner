@@ -19,6 +19,7 @@ class URLInfo(BaseModel):
     original_url: str
     clicks: int
     created_at: datetime
+    expires_at: datetime | None = None
 
     # Tells Pydantic it can read attributes directly from a SQLAlchemy object (e.g. url.short_code)
     model_config = ConfigDict(from_attributes=True)

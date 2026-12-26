@@ -39,3 +39,6 @@ class URL(Base):
     # owner_id points to users.id (nullable=True so anonymous users can still shorten links)
     owner_id = Column(Integer, ForeignKey("users.id"), nullable=True)
     owner = relationship("User", back_populates="urls")
+
+    # Guest links expire after 7 days; logged-in users' links have expires_at=None (never expire)
+    expires_at = Column(DateTime, nullable=True)
