@@ -1,0 +1,255 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background: #f4f6f9;
+    color: #1f2937;
+    line-height: 1.5;
+}
+
+.navbar {
+    background: #111827;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar h1 {
+    font-size: 1.25rem;
+}
+
+.docs-link {
+    color: #93c5fd;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.docs-link:hover {
+    text-decoration: underline;
+}
+
+.container {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.card h2 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+}
+
+.shorten-form {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.shorten-form input {
+    flex: 1;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.shorten-form button {
+    padding: 0.65rem 1.25rem;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.shorten-form button:hover {
+    background: #1d4ed8;
+}
+
+.result-box {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 6px;
+}
+
+.result-box a {
+    color: #047857;
+    font-weight: 600;
+    word-break: break-all;
+}
+
+.error-box {
+    margin-top: 1rem;
+    color: #b91c1c;
+    font-weight: 500;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 0.65rem 0.5rem;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 0.92rem;
+}
+
+th {
+    color: #6b7280;
+    font-weight: 600;
+}
+
+td a {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+td a:hover {
+    text-decoration: underline;
+}
+
+.truncate {
+    max-width: 360px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.muted {
+    color: #6b7280;
+}
+
+.edit-form {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.edit-form input {
+    flex: 1;
+    min-width: 180px;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    font-size: 0.85rem;
+}
+
+.update-btn {
+    padding: 0.35rem 0.65rem;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+.update-btn:hover {
+    background: #1d4ed8;
+}
+
+.delete-btn {
+    padding: 0.35rem 0.65rem;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+.brand {
+    color: white;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-user {
+    color: #d1d5db;
+    font-size: 0.9rem;
+}
+
+.inline-form {
+    display: inline;
+}
+
+.nav-btn {
+    padding: 0.3rem 0.7rem;
+    background: #374151;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.nav-btn:hover {
+    background: #4b5563;
+}
+
+.auth-card {
+    max-width: 420px;
+    width: 100%;
+    margin: 2rem auto;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.auth-form input {
+    padding: 0.65rem 0.9rem;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.auth-form button {
+    padding: 0.65rem;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.auth-form button:hover {
+    background: #1d4ed8;
+}
+
+.auth-switch {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
